@@ -112,7 +112,7 @@ export default function FocusTimerModal({ task, onClose, isDarkMode }) {
         <div className="flex items-center justify-center gap-3 pt-2">
           <button
             onClick={handleTogglePlay}
-            className={`px-6 py-2.5 rounded-xl font-semibold text-sm shadow-sm transition-all flex items-center gap-2 ${
+            className={`focus-primary-button ${isActive ? 'is-paused' : ''} px-6 py-2.5 rounded-xl font-semibold text-sm shadow-sm transition-all flex items-center gap-2 ${
               isActive
                 ? 'bg-amber-500 hover:bg-amber-600 text-white'
                 : 'bg-blue-600 hover:bg-blue-700 text-white'
@@ -124,7 +124,7 @@ export default function FocusTimerModal({ task, onClose, isDarkMode }) {
 
           <button
             onClick={handleReset}
-            className="px-4 py-2.5 rounded-xl font-semibold text-sm border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors flex items-center gap-1.5"
+            className="focus-reset-button px-4 py-2.5 rounded-xl font-semibold text-sm border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors flex items-center gap-1.5"
             title="Reset to 25:00"
           >
             <RotateCcw className="w-4 h-4 text-slate-400" />
@@ -133,7 +133,7 @@ export default function FocusTimerModal({ task, onClose, isDarkMode }) {
 
           <button
             onClick={onClose}
-            className="px-4 py-2.5 rounded-xl font-medium text-sm text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+            className="focus-close-button px-4 py-2.5 rounded-xl font-medium text-sm text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
           >
             Close
           </button>

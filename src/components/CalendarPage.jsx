@@ -141,12 +141,12 @@ export default function CalendarPage({
 
   return (
     <div
-      className={`min-h-[calc(100vh-4.25rem)] flex flex-col justify-between transition-colors ${
+      className={`calendar-page min-h-[calc(100vh-4.25rem)] flex flex-col justify-between transition-colors ${
         isDarkMode ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-800'
       }`}
     >
       {/* Main Calendar View */}
-      <main className="w-full px-4 py-6 sm:px-6 sm:py-8 lg:px-10 2xl:px-16 flex-1 space-y-6">
+      <main className="calendar-main w-full px-4 py-6 sm:px-6 sm:py-8 lg:px-10 2xl:px-16 flex-1 space-y-6">
         <div>
           <h2 className="text-2xl font-bold tracking-tight">Calendar Overview</h2>
           <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
@@ -155,24 +155,24 @@ export default function CalendarPage({
         </div>
 
         {/* 2-Column Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="calendar-layout grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Calendar Grid Box (7 cols) */}
           <div
-            className={`lg:col-span-7 p-5 rounded-2xl border transition-colors ${
+            className={`calendar-month-card lg:col-span-7 p-5 rounded-2xl border transition-colors ${
               isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-xs'
             }`}
           >
             {/* Header Controls */}
-            <div className="flex items-center justify-between mb-6 pb-4 border-b border-slate-100 dark:border-slate-800">
-              <h3 className="text-lg font-bold">
+            <div className="calendar-controls-header flex items-center justify-between mb-6 pb-4 border-b border-slate-100 dark:border-slate-800">
+              <h3 className="calendar-month-title text-lg font-bold">
                 {monthNames[currentMonth]} {currentYear}
               </h3>
 
-              <div className="flex items-center gap-2">
+              <div className="calendar-nav-controls flex items-center gap-2">
                 <button
                   type="button"
                   onClick={handlePreviousMonth}
-                  className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                  className="calendar-month-control p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
                   title="Previous month"
                 >
                   <ChevronLeft className="w-4 h-4" />
@@ -181,7 +181,7 @@ export default function CalendarPage({
                 <button
                   type="button"
                   onClick={handleGoToday}
-                  className="px-3 py-1 text-xs font-semibold rounded-lg bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 hover:bg-blue-100 border border-blue-200 dark:border-blue-900 transition-colors"
+                  className="calendar-today-button px-3 py-1 text-xs font-bold rounded-lg transition-colors"
                 >
                   Today
                 </button>
@@ -189,7 +189,7 @@ export default function CalendarPage({
                 <button
                   type="button"
                   onClick={handleNextMonth}
-                  className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                  className="calendar-month-control p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
                   title="Next month"
                 >
                   <ChevronRight className="w-4 h-4" />
@@ -226,7 +226,8 @@ export default function CalendarPage({
                     key={cell.dateKey}
                     type="button"
                     onClick={() => setSelectedDateStr(cell.dateKey)}
-                    className={`h-14 sm:h-16 p-1.5 rounded-xl border text-left flex flex-col justify-between transition-all ${
+                    aria-label={`${cell.dateKey}${cell.isToday ? ', today' : ''}${cell.taskCount ? `, ${cell.taskCount} ${cell.taskCount === 1 ? 'task' : 'tasks'}` : ''}`}
+                    className={`calendar-day-cell h-14 sm:h-16 p-1.5 rounded-xl border text-left flex flex-col justify-between transition-all ${
                       isSelected
                         ? 'border-blue-600 bg-blue-50/80 dark:bg-blue-950/60 ring-2 ring-blue-500/30'
                         : cell.isToday
@@ -249,7 +250,7 @@ export default function CalendarPage({
                         {cell.day}
                       </span>
                       {cell.isToday && (
-                        <span className="text-[9px] font-bold text-blue-600 dark:text-blue-400 uppercase">
+                        <span className="calendar-today-label text-[9px] font-bold text-blue-600 dark:text-blue-400 uppercase">
                           Today
                         </span>
                       )}
@@ -259,14 +260,16 @@ export default function CalendarPage({
                     {hasTasks && (
                       <div className="mt-auto">
                         <span
-                          className={`inline-flex items-center gap-1 text-[10px] font-semibold px-1.5 py-0.5 rounded-md ${
+                          className={`calendar-task-count inline-flex items-center gap-1 text-[10px] font-semibold px-1.5 py-0.5 rounded-md ${
                             cell.hasOverdue
                               ? 'bg-red-100 dark:bg-red-950 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-800'
                               : 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300'
                           }`}
+                          aria-label={`${cell.taskCount} ${cell.taskCount === 1 ? 'task' : 'tasks'}`}
                         >
                           {cell.hasOverdue && <span className="w-1.5 h-1.5 rounded-full bg-red-500"></span>}
-                          <span>{cell.taskCount} {cell.taskCount === 1 ? 'task' : 'tasks'}</span>
+                          <span className="calendar-count-full">{cell.taskCount} {cell.taskCount === 1 ? 'task' : 'tasks'}</span>
+                          <span className="calendar-count-compact">{cell.taskCount}</span>
                         </span>
                       </div>
                     )}
@@ -278,7 +281,7 @@ export default function CalendarPage({
 
           {/* Day Tasks Panel (5 cols) */}
           <div
-            className={`lg:col-span-5 p-5 rounded-2xl border transition-colors space-y-4 ${
+            className={`calendar-detail-card lg:col-span-5 p-5 rounded-2xl border transition-colors space-y-4 ${
               isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-xs'
             }`}
           >
@@ -312,7 +315,7 @@ export default function CalendarPage({
                         <button
                           type="button"
                           onClick={() => onToggleComplete(task.id)}
-                          className="mt-0.5 text-slate-400 hover:text-emerald-600 transition-colors flex-shrink-0"
+                          className="calendar-task-toggle mt-0.5 text-slate-400 hover:text-emerald-600 transition-colors flex-shrink-0"
                         >
                           {task.completed ? (
                             <CheckCircle className="w-4 h-4 text-emerald-600 dark:text-emerald-400 fill-emerald-100 dark:fill-emerald-950" />
@@ -375,7 +378,7 @@ export default function CalendarPage({
           isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
         }`}
       >
-        <p>SmartTo-Do and Daily Planner &bull; Academic Mini-Project &bull; LocalStorage Powered</p>
+        <p>SmartTo-Do and Daily Planner &bull; Plan with clarity. Make progress.</p>
       </footer>
     </div>
   );

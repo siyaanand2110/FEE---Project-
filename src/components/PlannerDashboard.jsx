@@ -4,7 +4,11 @@ import {
   Search,
   SlidersHorizontal,
   Target,
-  Play
+  Play,
+  ListTodo,
+  Clock,
+  AlertTriangle,
+  Check,
 } from './icons';
 import TaskCard from './TaskCard';
 import TaskForm from './Taskform';
@@ -143,15 +147,15 @@ export default function PlannerDashboard({
 
   return (
     <div
-      className={`min-h-[calc(100vh-4.25rem)] flex flex-col justify-between transition-colors ${
+      className={`planner-page min-h-[calc(100vh-4.25rem)] flex flex-col justify-between transition-colors ${
         isDarkMode ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-800'
       }`}
     >
       {/* Main Container */}
-      <main className="w-full px-4 py-6 sm:px-6 sm:py-8 lg:px-10 2xl:px-16 flex-1 space-y-6">
+      <main className="planner-main w-full px-4 py-6 sm:px-6 sm:py-8 lg:px-10 2xl:px-16 flex-1 space-y-6">
         {/* Feature 6: Dynamic Greeting & Daily Summary */}
         <div
-          className={`p-5 rounded-2xl border transition-colors ${
+          className={`dashboard-welcome p-5 rounded-2xl border transition-colors ${
             isDarkMode
               ? 'bg-slate-900 border-slate-800 text-slate-200'
               : 'bg-white border-slate-200 text-slate-800 shadow-xs'
@@ -159,7 +163,7 @@ export default function PlannerDashboard({
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-blue-600 dark:text-blue-400">
+              <h2 className="dashboard-welcome-title text-xl sm:text-2xl font-bold tracking-tight">
                 {greeting}
               </h2>
               <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
@@ -182,21 +186,22 @@ export default function PlannerDashboard({
               </p>
             </div>
             <div className="text-xs text-slate-400 dark:text-slate-500 self-start sm:self-auto">
-              Academic Daily Planner
+              Your productivity overview
             </div>
           </div>
         </div>
 
         {/* Feature 1: Improved Analytics Dashboard (4 Metric Cards + Progress) */}
         <div className="space-y-4">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          <div className="dashboard-stats grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
             {/* Total Tasks */}
             <div
-              className={`p-4 rounded-xl border text-center transition-colors ${
+              className={`dashboard-stat-card p-4 rounded-xl border text-center transition-colors ${
                 isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-xs'
               }`}
             >
-              <div className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <div className="dashboard-stat-label text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <span className="dashboard-stat-icon"><ListTodo className="h-4 w-4" /></span>
                 Total Tasks
               </div>
               <div className="text-2xl sm:text-3xl font-extrabold text-blue-600 dark:text-blue-400 mt-1">
@@ -206,11 +211,12 @@ export default function PlannerDashboard({
 
             {/* Completed */}
             <div
-              className={`p-4 rounded-xl border text-center transition-colors ${
+              className={`dashboard-stat-card p-4 rounded-xl border text-center transition-colors ${
                 isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-xs'
               }`}
             >
-              <div className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <div className="dashboard-stat-label text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <span className="dashboard-stat-icon"><CheckCircle2 className="h-4 w-4" /></span>
                 Completed
               </div>
               <div className="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">
@@ -220,11 +226,12 @@ export default function PlannerDashboard({
 
             {/* Pending */}
             <div
-              className={`p-4 rounded-xl border text-center transition-colors ${
+              className={`dashboard-stat-card p-4 rounded-xl border text-center transition-colors ${
                 isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-xs'
               }`}
             >
-              <div className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <div className="dashboard-stat-label text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <span className="dashboard-stat-icon"><Clock className="h-4 w-4" /></span>
                 Pending
               </div>
               <div className="text-2xl sm:text-3xl font-extrabold text-amber-500 dark:text-amber-400 mt-1">
@@ -234,11 +241,12 @@ export default function PlannerDashboard({
 
             {/* Overdue */}
             <div
-              className={`p-4 rounded-xl border text-center transition-colors ${
+              className={`dashboard-stat-card p-4 rounded-xl border text-center transition-colors ${
                 isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-xs'
               }`}
             >
-              <div className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <div className="dashboard-stat-label text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <span className="dashboard-stat-icon"><AlertTriangle className="h-4 w-4" /></span>
                 Overdue
               </div>
               <div className="text-2xl sm:text-3xl font-extrabold text-red-600 dark:text-red-400 mt-1">
@@ -249,7 +257,7 @@ export default function PlannerDashboard({
 
           {/* Completion Progress Bar */}
           <div
-            className={`p-4 rounded-xl border transition-colors ${
+            className={`dashboard-progress p-4 rounded-xl border transition-colors ${
               isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-xs'
             }`}
           >
@@ -272,7 +280,7 @@ export default function PlannerDashboard({
 
         {/* Feature 5: Today's Focus Section */}
         <div
-          className={`p-5 rounded-2xl border transition-colors ${
+          className={`dashboard-focus p-5 rounded-2xl border transition-colors ${
             isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-xs'
           }`}
         >
@@ -328,9 +336,10 @@ export default function PlannerDashboard({
                     </button>
                     <button
                       onClick={() => onToggleComplete(task.id)}
-                      className="text-xs text-slate-500 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400"
+                      className="focus-done-button text-xs text-slate-500 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400"
                     >
-                      Done ✓
+                      <Check className="h-3.5 w-3.5" />
+                      <span>Done</span>
                     </button>
                   </div>
                 </div>
@@ -344,7 +353,7 @@ export default function PlannerDashboard({
         </div>
 
         {/* Feature 10: Main Section (Task Form + Tasks List) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="dashboard-workspace grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left Column: Task Form (5 cols) */}
           <div className="lg:col-span-5 space-y-4">
             <TaskForm
@@ -361,7 +370,7 @@ export default function PlannerDashboard({
           <div className="lg:col-span-7 space-y-4">
             {/* Search, Filter & Sort Box */}
             <div
-              className={`p-4 rounded-xl border transition-colors space-y-3 ${
+              className={`dashboard-toolbar p-4 rounded-xl border transition-colors space-y-3 ${
                 isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-xs'
               }`}
             >
@@ -375,7 +384,7 @@ export default function PlannerDashboard({
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search tasks..."
-                  className="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder:text-slate-400"
+                  className="task-search-input w-full pl-9 pr-3 py-2 text-sm border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder:text-slate-400"
                 />
                 {searchQuery && (
                   <button
@@ -396,7 +405,7 @@ export default function PlannerDashboard({
                     <button
                       key={tab}
                       onClick={() => setFilter(tab)}
-                      className={`flex-1 sm:flex-none px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${
+                      className={`task-filter-tab flex-1 sm:flex-none px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${filter === tab ? 'is-active' : ''} ${
                         filter === tab
                           ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-400 shadow-xs'
                           : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -416,7 +425,7 @@ export default function PlannerDashboard({
                   <select
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value)}
-                    className="px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
+                    className="task-sort-select px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
                   >
                     <option value="dueDate">Due Date</option>
                     <option value="priority">Priority</option>
@@ -488,7 +497,7 @@ export default function PlannerDashboard({
           isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
         }`}
       >
-        <p>SmartTo-Do and Daily Planner &bull; Academic Mini-Project &bull; LocalStorage Powered</p>
+        <p>SmartTo-Do and Daily Planner &bull; Plan with clarity. Make progress.</p>
       </footer>
     </div>
   );

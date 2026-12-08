@@ -132,7 +132,8 @@ export default function App() {
       currentPage={currentPage}
       isDarkMode={isDarkMode}
       onToggleDarkMode={toggleDarkMode}
-      onNavigateHome={() => setCurrentPage('planner')}
+      onNavigateHome={() => setCurrentPage('welcome')}
+      onNavigateDashboard={() => setCurrentPage('planner')}
       onNavigateLanding={() => setCurrentPage('welcome')}
       onNavigateCalendar={() => setCurrentPage('calendar')}
     >

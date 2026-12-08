@@ -78,7 +78,7 @@ export default function TaskCard({
 
   return (
     <div
-      className={`p-4 rounded-xl border transition-all ${
+      className={`task-item-card p-4 rounded-xl border transition-all ${
         task.completed
           ? isDarkMode
             ? 'bg-slate-900/40 border-emerald-900/40 text-slate-400'
@@ -97,7 +97,7 @@ export default function TaskCard({
         <button
           type="button"
           onClick={() => onToggleComplete(task.id)}
-          className="mt-0.5 text-slate-400 hover:text-emerald-600 transition-colors flex-shrink-0"
+          className="task-complete-toggle mt-0.5 text-slate-400 hover:text-emerald-600 transition-colors flex-shrink-0"
           title={task.completed ? 'Mark as Incomplete' : 'Mark as Complete'}
           aria-label="Toggle task status"
         >
@@ -166,7 +166,7 @@ export default function TaskCard({
             <button
               type="button"
               onClick={() => onStartFocus && onStartFocus(task)}
-              className="px-2.5 py-1 text-xs font-semibold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900 border border-blue-200 dark:border-blue-800 rounded-lg transition-colors flex items-center gap-1"
+              className="task-focus-button px-2.5 py-1 text-xs font-semibold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900 border border-blue-200 dark:border-blue-800 rounded-lg transition-colors flex items-center gap-1"
               title="Start Pomodoro Focus on this task"
             >
               <Play className="w-3 h-3" />
@@ -178,7 +178,7 @@ export default function TaskCard({
           <button
             type="button"
             onClick={() => onEdit(task)}
-            className="p-1.5 text-slate-500 hover:text-blue-600 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors"
+            className="task-edit-button p-1.5 text-slate-500 hover:text-blue-600 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors"
             title="Edit task"
             aria-label="Edit task"
           >
@@ -189,7 +189,7 @@ export default function TaskCard({
           <button
             type="button"
             onClick={() => onDelete(task.id)}
-            className="p-1.5 text-slate-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40 rounded-lg transition-colors"
+            className="task-delete-button p-1.5 text-slate-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40 rounded-lg transition-colors"
             title="Delete task"
             aria-label="Delete task"
           >

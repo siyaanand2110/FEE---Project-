@@ -19,43 +19,43 @@ export default function WelcomePage({
 }) {
   return (
     <div
-      className={`min-h-[calc(100vh-4.25rem)] flex flex-col justify-between transition-colors ${
+      className={`landing-shell min-h-[calc(100vh-4.25rem)] flex flex-col justify-between transition-colors ${
         isDarkMode ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-800'
       }`}
     >
       {/* Main Hero */}
-      <main className="w-full px-4 py-12 sm:px-6 lg:px-10 2xl:px-16 text-center flex-1 flex flex-col justify-center items-center">
+      <main className="landing-main w-full px-4 py-12 sm:px-6 lg:px-10 2xl:px-16 text-center flex-1 flex flex-col justify-center items-center">
         {/* Project Tag */}
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-50 dark:bg-blue-950/80 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 rounded-full text-xs font-semibold mb-6">
-          <span>🎓 2nd Year B.E. / B.Tech CSE Mini-Project</span>
+        <div className="landing-tag inline-flex items-center gap-1.5 px-3 py-1 bg-blue-50 dark:bg-blue-950/80 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 rounded-full text-xs font-semibold mb-6">
+          <span>Your day, organized with ease</span>
         </div>
 
         {/* Title */}
-        <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight mb-3">
+        <h1 className="landing-title text-4xl sm:text-5xl font-extrabold tracking-tight mb-3">
           SmartTo-Do and Daily Planner
         </h1>
-        <p className="text-xl sm:text-2xl font-semibold text-blue-600 dark:text-blue-400 mb-6">
+        <p className="landing-subtitle text-xl sm:text-2xl font-semibold text-blue-600 dark:text-blue-400 mb-6">
           Manage your day efficiently
         </p>
 
         {/* Natural description */}
-        <p className="max-w-2xl text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-8">
+        <p className="landing-description max-w-2xl text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-8">
           Plan your tasks, organize your priorities, and keep track of your daily work in one place.
           Built with task analytics, automated overdue tracking, rule-based smart suggestions, and a Pomodoro focus timer.
         </p>
 
         {/* Action Buttons */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto mb-14">
+        <div className="landing-actions flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto mb-14">
           <button
             onClick={onGetStarted}
-            className="w-full sm:w-auto px-6 py-3 text-base font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-sm transition-all flex items-center justify-center gap-2"
+            className="landing-primary-button w-full sm:w-auto px-6 py-3 text-base font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-sm transition-all flex items-center justify-center gap-2"
           >
             <span>Open Planner Dashboard</span>
             <ArrowRight className="w-4 h-4" />
           </button>
           <button
             onClick={onSignIn}
-            className={`w-full sm:w-auto px-6 py-3 text-base font-semibold border rounded-xl shadow-xs transition-all flex items-center justify-center gap-2 ${
+            className={`landing-secondary-button w-full sm:w-auto px-6 py-3 text-base font-semibold border rounded-xl shadow-xs transition-all flex items-center justify-center gap-2 ${
               isDarkMode
                 ? 'bg-slate-900 border-slate-700 text-slate-200 hover:bg-slate-800'
                 : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-50'
@@ -67,9 +67,9 @@ export default function WelcomePage({
         </div>
 
         {/* Feature Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full text-left">
+        <div className="landing-features grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full text-left">
           <div
-            className={`p-4 rounded-xl border transition-colors ${
+            className={`landing-feature-card p-4 rounded-xl border transition-colors ${
               isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-xs'
             }`}
           >
@@ -83,7 +83,7 @@ export default function WelcomePage({
           </div>
 
           <div
-            className={`p-4 rounded-xl border transition-colors ${
+            className={`landing-feature-card p-4 rounded-xl border transition-colors ${
               isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-xs'
             }`}
           >
@@ -97,7 +97,7 @@ export default function WelcomePage({
           </div>
 
           <div
-            className={`p-4 rounded-xl border transition-colors ${
+            className={`landing-feature-card p-4 rounded-xl border transition-colors ${
               isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-xs'
             }`}
           >
@@ -111,7 +111,7 @@ export default function WelcomePage({
           </div>
 
           <div
-            className={`p-4 rounded-xl border transition-colors ${
+            className={`landing-feature-card p-4 rounded-xl border transition-colors ${
               isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-xs'
             }`}
           >
@@ -134,7 +134,7 @@ export default function WelcomePage({
           isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
         }`}
       >
-        <p>SmartTo-Do and Daily Planner &bull; Academic Mini-Project &bull; LocalStorage Powered</p>
+        <p>SmartTo-Do and Daily Planner &bull; Plan with clarity. Make progress.</p>
       </footer>
     </div>
   );

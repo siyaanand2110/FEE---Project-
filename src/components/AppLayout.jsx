@@ -1,4 +1,4 @@
-import { CalendarDays, CheckCircle2, Home, Moon, Sun } from './icons';
+import { CalendarDays, CheckCircle2, Home, ListTodo, Moon, Sun } from './icons';
 
 export default function AppLayout({
   children,
@@ -6,6 +6,7 @@ export default function AppLayout({
   isDarkMode,
   onToggleDarkMode,
   onNavigateHome,
+  onNavigateDashboard,
   onNavigateLanding,
   onNavigateCalendar,
 }) {
@@ -34,11 +35,20 @@ export default function AppLayout({
             <button
               type="button"
               onClick={onNavigateHome}
-              aria-current={currentPage === 'planner' ? 'page' : undefined}
-              className={`site-nav-link inline-flex items-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-semibold transition-colors sm:px-3 ${currentPage === 'planner' ? 'is-active' : ''}`}
+              aria-current={currentPage === 'welcome' ? 'page' : undefined}
+              className={`site-nav-link inline-flex items-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-semibold transition-colors sm:px-3 ${currentPage === 'welcome' ? 'is-active' : ''}`}
             >
               <Home className="h-4 w-4" />
               <span>Home</span>
+            </button>
+            <button
+              type="button"
+              onClick={onNavigateDashboard}
+              aria-current={currentPage === 'planner' ? 'page' : undefined}
+              className={`site-nav-link inline-flex items-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-semibold transition-colors sm:px-3 ${currentPage === 'planner' ? 'is-active' : ''}`}
+            >
+              <ListTodo className="h-4 w-4" />
+              <span>Dashboard</span>
             </button>
             <button
               type="button"

@@ -131,7 +131,7 @@ export default function TaskForm({
 
   return (
     <div
-      className={`rounded-2xl p-5 border transition-all ${
+      className={`task-form-panel rounded-2xl p-5 border transition-all ${
         isDarkMode
           ? 'bg-slate-900 border-slate-800 text-white shadow-md'
           : 'bg-white border-slate-200 text-slate-800 shadow-sm'
@@ -183,7 +183,7 @@ export default function TaskForm({
             <button
               type="button"
               onClick={handleApplySuggestion}
-              className="px-2.5 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-[11px] font-semibold transition-colors flex items-center gap-1 shadow-xs"
+              className="smart-suggestion-button px-2.5 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-[11px] font-semibold transition-colors flex items-center gap-1 shadow-xs"
             >
               <Check className="w-3.5 h-3.5" />
               <span>Apply Suggestion</span>
@@ -273,7 +273,7 @@ export default function TaskForm({
             <>
               <button
                 type="submit"
-                className="flex-1 py-2.5 px-4 bg-amber-500 hover:bg-amber-600 text-white font-semibold text-sm rounded-xl shadow-xs transition-colors flex items-center justify-center gap-1.5"
+                className="task-submit-button flex-1 py-2.5 px-4 bg-amber-500 hover:bg-amber-600 text-white font-semibold text-sm rounded-xl shadow-xs transition-colors flex items-center justify-center gap-1.5"
               >
                 <Save className="w-4 h-4" />
                 <span>Update Task</span>
@@ -289,10 +289,10 @@ export default function TaskForm({
           ) : (
             <button
               type="submit"
-              className="w-full py-2.5 px-4 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm rounded-xl shadow-sm transition-colors flex items-center justify-center gap-1.5"
+              className="task-submit-button w-full py-2.5 px-4 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm rounded-xl shadow-sm transition-colors flex items-center justify-center gap-1.5"
             >
               <PlusCircle className="w-4 h-4" />
-              <span>+ Add Task</span>
+              <span>Add task</span>
             </button>
           )}
         </div>

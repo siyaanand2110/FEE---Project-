@@ -56,12 +56,12 @@ export default function SignInPage({
 
   return (
     <div
-      className={`min-h-[calc(100vh-4.25rem)] flex flex-col justify-center items-center px-4 py-8 transition-colors ${
+      className={`signin-page min-h-[calc(100vh-4.25rem)] flex flex-col justify-center items-center px-4 py-8 transition-colors ${
         isDarkMode ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-800'
       }`}
     >
       <div
-        className={`w-full max-w-md rounded-2xl border p-6 sm:p-8 transition-colors shadow-sm ${
+        className={`signin-card w-full max-w-md rounded-2xl border p-6 sm:p-8 transition-colors shadow-sm ${
           isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
         }`}
       >
@@ -165,7 +165,7 @@ export default function SignInPage({
 
           <button
             type="submit"
-            className="w-full py-2.5 px-4 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm rounded-xl shadow-xs transition-colors mt-2"
+            className="signin-submit w-full py-2.5 px-4 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm rounded-xl shadow-xs transition-colors mt-2"
           >
             Sign In to Planner
           </button>
