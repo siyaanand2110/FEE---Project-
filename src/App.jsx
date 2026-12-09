@@ -6,6 +6,7 @@ import PlannerDashboard from './components/PlannerDashboard';
 import CalendarPage from './components/CalendarPage';
 import FocusTimerModal from './components/FocusTimerModal';
 import AppLayout from './components/AppLayout';
+import ProductivityAnalytics from './components/ProductivityAnalytics';
 
 /**
  * SmartTo-Do and Daily Planner
@@ -116,7 +117,13 @@ export default function App() {
   const handleToggleComplete = (taskId) => {
     setTasks(
       tasks.map((task) =>
-        task.id === taskId ? { ...task, completed: !task.completed } : task
+        task.id === taskId
+          ? {
+              ...task,
+              completed: !task.completed,
+              completedAt: !task.completed ? new Date().toISOString() : undefined,
+            }
+          : task
       )
     );
   };
@@ -136,6 +143,7 @@ export default function App() {
       onNavigateDashboard={() => setCurrentPage('planner')}
       onNavigateLanding={() => setCurrentPage('welcome')}
       onNavigateCalendar={() => setCurrentPage('calendar')}
+      onNavigateAnalytics={() => setCurrentPage('analytics')}
     >
       {currentPage === 'welcome' && (
         <WelcomePage
@@ -158,6 +166,14 @@ export default function App() {
           isDarkMode={isDarkMode}
           tasks={tasks}
           onToggleComplete={handleToggleComplete}
+        />
+      )}
+
+      {currentPage === 'analytics' && (
+        <ProductivityAnalytics
+          tasks={tasks}
+          isDarkMode={isDarkMode}
+          onBack={() => setCurrentPage('planner')}
         />
       )}
 

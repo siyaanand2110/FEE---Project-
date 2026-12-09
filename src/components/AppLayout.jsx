@@ -9,6 +9,7 @@ export default function AppLayout({
   onNavigateDashboard,
   onNavigateLanding,
   onNavigateCalendar,
+  onNavigateAnalytics,
 }) {
   return (
     <div className={`app-layout min-h-screen transition-colors ${isDarkMode ? 'dark' : ''}`}>
@@ -58,6 +59,15 @@ export default function AppLayout({
             >
               <CalendarDays className="h-4 w-4" />
               <span>Calendar</span>
+            </button>
+            <button
+              type="button"
+              onClick={onNavigateAnalytics}
+              aria-current={currentPage === 'analytics' ? 'page' : undefined}
+              className={`site-nav-link inline-flex items-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-semibold transition-colors sm:px-3 ${currentPage === 'analytics' ? 'is-active' : ''}`}
+            >
+              <span aria-hidden="true">▥</span>
+              <span>Analytics</span>
             </button>
             <span className="site-nav-divider mx-0.5 hidden h-7 border-l sm:block" />
             <button
