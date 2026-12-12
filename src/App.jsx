@@ -82,6 +82,7 @@ export default function App() {
       dueDate,
       createdAt: new Date().toISOString(),
       completed: false,
+      subtasks: [],
     };
     setTasks([newTask, ...tasks]);
   };
@@ -99,6 +100,7 @@ export default function App() {
               dueDate: updatedTask.dueDate,
               createdAt: task.createdAt || new Date().toISOString(),
               completed: task.completed,
+              subtasks: updatedTask.subtasks ?? task.subtasks ?? [],
             }
           : task
       )

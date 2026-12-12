@@ -8,6 +8,9 @@ import {
   Play,
   Folder
 } from './icons';
+import { useState } from 'react';
+import SubtaskManager from './SubtaskManager';
+import SubtaskProgress from './SubtaskProgress';
 
 /**
  * TaskCard Component
@@ -25,8 +28,10 @@ export default function TaskCard({
   onEdit,
   onDelete,
   onStartFocus,
+  onUpdateTask,
   isDarkMode,
 }) {
+  const [showSubtasks, setShowSubtasks] = useState(false);
   // Feature 2: Check if task is overdue
   // Task is overdue if not completed AND due date is before today
   const isOverdue = (() => {
@@ -131,6 +136,24 @@ export default function TaskCard({
             )}
           </div>
         </div>
+      </div>
+
+      <div className="mt-3">
+        <SubtaskProgress subtasks={task.subtasks || []} />
+        <button
+          type="button"
+          onClick={() => setShowSubtasks((visible) => !visible)}
+          className="mt-2 text-xs font-semibold text-blue-600 hover:underline dark:text-blue-400"
+          aria-expanded={showSubtasks}
+        >
+          {showSubtasks ? 'Hide subtasks' : 'Manage subtasks'}
+        </button>
+        {showSubtasks && (
+          <SubtaskManager
+            subtasks={task.subtasks || []}
+            onChange={(nextSubtasks) => onUpdateTask({ ...task, subtasks: nextSubtasks })}
+          />
+        )}
       </div>
 
       {/* Bottom Row: Metadata (Priority, Category, Due Date) & Actions */}
