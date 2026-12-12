@@ -154,22 +154,33 @@ button:active {
 .task-focus-button {
   border-color: #6d5ce7;
   background-image: linear-gradient(120deg, #6554df, #4933c5);
-  color: #ffffff;
+  color: #ffffff !important;
   min-height: 34px;
   padding-inline: 11px;
+}
+
+.task-focus-button svg {
+  color: #ffffff !important;
+  stroke: currentColor;
 }
 
 .task-focus-button:hover {
   border-color: #4933c5;
   background-image: linear-gradient(120deg, #5846d1, #3e2aaf);
-  color: #ffffff;
+  color: #ffffff !important;
   transform: translateY(-1px);
+}
+
+.task-focus-button:hover svg,
+.task-focus-button:focus svg,
+.task-focus-button:active svg {
+  color: #ffffff !important;
 }
 
 .dark .task-focus-button {
   border-color: #7b6bee;
   background-image: linear-gradient(120deg, #5748c4, #40309f);
-  color: #ffffff;
+  color: #ffffff !important;
 }
 
 .task-complete-toggle {
@@ -222,6 +233,32 @@ button:active {
   border-color: #065f46;
   background: #052e2b;
   color: #6ee7b7;
+}
+
+.task-subtask-toggle {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 5px 10px;
+  border: 1px solid #4933c5;
+  border-radius: 9px;
+  background-image: linear-gradient(120deg, #6554df, #4933c5);
+  color: #ffffff !important;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.task-subtask-toggle:hover,
+.task-subtask-toggle:focus,
+.task-subtask-toggle:focus-visible,
+.task-subtask-toggle:active {
+  background-image: linear-gradient(120deg, #5846d1, #3e2aaf);
+  color: #ffffff !important;
+}
+
+.task-subtask-toggle:focus-visible {
+  outline: 2px solid #a5b4fc;
+  outline-offset: 2px;
 }
 
 .task-edit-button,

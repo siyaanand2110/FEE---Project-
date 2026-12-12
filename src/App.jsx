@@ -7,6 +7,7 @@ import CalendarPage from './components/CalendarPage';
 import FocusTimerModal from './components/FocusTimerModal';
 import AppLayout from './components/AppLayout';
 import ProductivityAnalytics from './components/ProductivityAnalytics';
+import AIStudyPlanner from './components/AIStudyPlanner';
 
 /**
  * SmartTo-Do and Daily Planner

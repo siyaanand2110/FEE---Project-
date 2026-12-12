@@ -1,4 +1,3 @@
-import React from 'react';
 import './SubtaskManager.css';
 
 /** Compact progress indicator for use on a task card. */

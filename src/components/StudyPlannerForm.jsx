@@ -1,11 +1,15 @@
 import { useState } from 'react';
 
-export default function StudyPlannerForm({ onGenerate, isDarkMode }) {
+export default function StudyPlannerForm({ onGenerate, isDarkMode, loading = false }) {
   const [subject, setSubject] = useState('');
   const [examDate, setExamDate] = useState('');
   const [hoursPerDay, setHoursPerDay] = useState('2');
   const [sessionMinutes, setSessionMinutes] = useState('45');
   const [topicsText, setTopicsText] = useState('');
+  const [difficulty, setDifficulty] = useState('Medium');
+  const [weakTopics, setWeakTopics] = useState('');
+  const [preferredStartTime, setPreferredStartTime] = useState('18:00');
+  const [daysAvailable, setDaysAvailable] = useState(['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday']);
   const [error, setError] = useState('');
 
   const fieldClass = `w-full rounded-xl border px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-500 ${
@@ -18,11 +22,12 @@ export default function StudyPlannerForm({ onGenerate, isDarkMode }) {
     const topics = topicsText.split('\n').map((topic) => topic.trim()).filter(Boolean);
     try {
       onGenerate({
-        subject,
+        subjects: [{ name: subject, weak: false, topics: topics.map((name) => ({ name, difficulty, weak: weakTopics.split('\n').map((v) => v.trim()).filter(Boolean).includes(name) })) }],
         examDate,
         hoursPerDay: Number(hoursPerDay),
         sessionMinutes: Number(sessionMinutes),
-        topics,
+        preferredStartTime,
+        daysAvailable,
       });
     } catch (err) {
       setError(err.message || 'Please check your information.');
@@ -69,8 +74,15 @@ export default function StudyPlannerForm({ onGenerate, isDarkMode }) {
         <span className="text-xs text-slate-500">Enter one topic per line.</span>
       </label>
 
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <label className="block space-y-1.5"><span className="text-sm font-semibold">Topic difficulty</span><select className={fieldClass} value={difficulty} onChange={(e) => setDifficulty(e.target.value)}><option>Easy</option><option>Medium</option><option>Hard</option></select></label>
+        <label className="block space-y-1.5"><span className="text-sm font-semibold">Preferred start time</span><input className={fieldClass} type="time" value={preferredStartTime} onChange={(e) => setPreferredStartTime(e.target.value)} /></label>
+      </div>
+      <label className="block space-y-1.5"><span className="text-sm font-semibold">Weak topics (one per line)</span><textarea className={fieldClass} value={weakTopics} onChange={(e) => setWeakTopics(e.target.value)} placeholder="Topics that need extra practice" /></label>
+      <fieldset className="space-y-2"><legend className="text-sm font-semibold">Days available</legend><div className="flex flex-wrap gap-2">{['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'].map((day) => <label key={day} className="flex items-center gap-1 text-xs"><input type="checkbox" checked={daysAvailable.includes(day)} onChange={() => setDaysAvailable((current) => current.includes(day) ? current.filter((item) => item !== day) : [...current, day])} />{day.slice(0,3)}</label>)}</div></fieldset>
+
       {error && <p role="alert" className="text-sm text-red-500">{error}</p>}
-      <button type="submit" className="w-full rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-700 transition-colors">Generate Study Schedule</button>
+      <button type="submit" disabled={loading} className="w-full rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-700 transition-colors disabled:opacity-60">{loading ? 'Generating with Gemini…' : 'Generate AI Timetable'}</button>
     </form>
   );
 }

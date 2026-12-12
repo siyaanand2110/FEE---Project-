@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { buildAnalytics } from '../utils/productivityAnalyticsUtils';
 import './ProductivityAnalytics.css';
 

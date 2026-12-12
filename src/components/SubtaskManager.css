@@ -90,14 +90,19 @@
 .subtask-progress { margin-top: 9px; }
 .subtask-progress__meta { margin-bottom: 5px; color: #64748b; font-size: 11px; }
 .subtask-progress .subtask-manager__progress-track { margin: 0; height: 5px; }
-@media (prefers-color-scheme: dark) {
-  .subtask-manager { background: #0f172a; border-color: #334155; color: #e2e8f0; }
-  .subtask-manager__add input, .subtask-manager__edit input {
-    background: #1e293b; border-color: #475569; color: #f8fafc;
-  }
-  .subtask-manager__item { border-color: #334155; }
-  .subtask-manager__progress-track { background: #334155; }
+.dark .subtask-manager {
+  background: #0f172a;
+  border-color: #334155;
+  color: #e2e8f0;
 }
+.dark .subtask-manager__add input,
+.dark .subtask-manager__edit input {
+  background: #1e293b;
+  border-color: #475569;
+  color: #f8fafc;
+}
+.dark .subtask-manager__item { border-color: #334155; }
+.dark .subtask-manager__progress-track { background: #334155; }
 @media (max-width: 420px) {
   .subtask-manager { padding: 11px; }
   .subtask-manager__item { align-items: flex-start; flex-direction: column; }

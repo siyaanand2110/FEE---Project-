@@ -3,20 +3,33 @@ import StudyPlannerForm from './StudyPlannerForm';
 import StudySchedule from './StudySchedule';
 import StudyResources from './StudyResources';
 import useStudyPlanner from '../hooks/useStudyPlanner';
-import { generateStudySchedule, getScheduleProgress } from '../utils/studyPlannerUtils';
+import { getScheduleProgress } from '../utils/studyPlannerUtils';
 
 export default function AIStudyPlanner({ isDarkMode = false, tasks = [], onAddTask, onBack }) {
   const { sessions, replaceSessions, updateSession, deleteSession } = useStudyPlanner();
   const [message, setMessage] = useState('');
   const [subject, setSubject] = useState(sessions[0]?.subject || '');
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
   const progress = useMemo(() => getScheduleProgress(sessions), [sessions]);
 
-  function handleGenerate(formData) {
-    const generated = generateStudySchedule(formData);
-    replaceSessions(generated);
-    setSubject(formData.subject.trim());
-    setMessage('Your study timetable has been generated. Review the sessions and add the ones you want to My Tasks.');
+  async function handleGenerate(formData) {
+    setLoading(true); setError(''); setMessage('');
+    try {
+      const response = await fetch('/api/study-planner/generate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(formData) });
+      const rawBody = await response.text();
+      let result;
+      try { result = rawBody ? JSON.parse(rawBody) : null; }
+      catch { throw new Error(`The planner server returned an invalid response (HTTP ${response.status}).`); }
+      if (!result || typeof result !== 'object') throw new Error(`The planner server returned an empty response (HTTP ${response.status}).`);
+      if (!response.ok || result.success !== true) throw new Error(result.message || `Timetable generation failed (HTTP ${response.status}).`);
+      if (!Array.isArray(result.data?.sessions) || !result.data.sessions.length) throw new Error('The planner server returned no timetable sessions.');
+      replaceSessions(result.data.sessions);
+      setSubject(formData.subjects.map((item) => item.name).join(', '));
+      setMessage('AI-generated timetable ready. Review sessions and add the ones you want to My Tasks.');
+    } catch (err) { setError(err.message || 'Could not reach the AI planner. Ensure the backend is running.'); }
+    finally { setLoading(false); }
   }
 
   function handleAddTask(session) {
@@ -59,14 +72,13 @@ export default function AIStudyPlanner({ isDarkMode = false, tasks = [], onAddTa
           {onBack && <button type="button" onClick={onBack} className="rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800">Back to Planner</button>}
         </header>
 
-        <div className="study-planner-notice rounded-xl border px-4 py-3 text-sm">
-          This version uses a transparent rule-based algorithm to distribute topics and revision sessions. It does not call an AI model.
-        </div>
+        {sessions.length > 0 && <div className="rounded-xl border border-violet-200 bg-violet-50 px-4 py-3 text-sm font-semibold text-violet-800 dark:border-violet-900 dark:bg-violet-950/40 dark:text-violet-200">✦ Gemini AI generated timetable</div>}
 
         {message && <p role="status" className="rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">{message}</p>}
+        {error && <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-950/40 dark:text-red-300">{error}</p>}
 
         <div className="grid items-stretch gap-6 lg:grid-cols-2">
-          <StudyPlannerForm onGenerate={handleGenerate} isDarkMode={isDarkMode} />
+          <StudyPlannerForm onGenerate={handleGenerate} isDarkMode={isDarkMode} loading={loading} />
           <div className="study-planner-schedule-column h-full">
             {sessions.length > 0 ? (
               <StudySchedule

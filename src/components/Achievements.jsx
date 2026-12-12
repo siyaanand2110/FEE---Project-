@@ -72,12 +72,12 @@ export default function Achievements({ tasks = [], isDarkMode = false }) {
         ))}
       </div>
 
-      <div className="mt-5 p-4 rounded-xl bg-blue-50 dark:bg-blue-950/30">
-        <p className="text-sm font-semibold text-blue-700 dark:text-blue-300">
+      <div className={`mt-5 p-4 rounded-xl ${isDarkMode ? 'bg-blue-950/50' : 'bg-blue-50'}`}>
+        <p className={`text-sm font-semibold ${isDarkMode ? 'text-blue-200' : 'text-blue-700'}`}>
           🎯 Your Progress
         </p>
 
-        <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
+        <p className={`text-sm mt-1 ${isDarkMode ? 'text-slate-200' : 'text-slate-600'}`}>
           You have completed {completedCount} tasks.
           {nextAchievement
             ? ` Complete ${nextAchievement.requirement - completedCount} more task(s) to unlock ${nextAchievement.title}!`

@@ -1,4 +1,6 @@
 
+import { useState } from 'react';
+import SubtaskManager from './SubtaskManager';
 import {
   Calendar,
   Edit3,
@@ -9,9 +11,6 @@ import {
   Play,
   Folder,
 } from './icons';
-import { useState } from 'react';
-import SubtaskManager from './SubtaskManager';
-import SubtaskProgress from './SubtaskProgress';
 
 /**
  * TaskCard Component
@@ -33,6 +32,8 @@ export default function TaskCard({
   onUpdateTask,
   isDarkMode,
 }) {
+  const [showSubtasks, setShowSubtasks] = useState(false);
+  const subtasks = Array.isArray(task.subtasks) ? task.subtasks : [];
   // Check whether the task is overdue
   const isOverdue = (() => {
     if (task.completed || !task.dueDate) return false;
@@ -155,6 +156,26 @@ export default function TaskCard({
         </div>
       </div>
 
+      <div className="mt-3">
+        <button
+          type="button"
+          onClick={() => setShowSubtasks((visible) => !visible)}
+          className="task-subtask-toggle"
+          aria-expanded={showSubtasks}
+          aria-controls={`subtasks-${task.id}`}
+        >
+          {showSubtasks ? 'Hide subtasks' : `Add subtask${subtasks.length ? ` (${subtasks.length})` : ''}`}
+        </button>
+        {showSubtasks && (
+          <div id={`subtasks-${task.id}`} className="mt-3">
+            <SubtaskManager
+              subtasks={subtasks}
+              onChange={(nextSubtasks) => onUpdateTask({ ...task, subtasks: nextSubtasks })}
+            />
+          </div>
+        )}
+      </div>
+
       {/* Bottom Row: Metadata and Actions */}
 
       <div className="mt-3.5 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -205,7 +226,7 @@ export default function TaskCard({
             <button
               type="button"
               onClick={() => onStartFocus?.(task)}
-              className="task-focus-button px-2.5 py-1 text-xs font-semibold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900 border border-blue-200 dark:border-blue-800 rounded-lg transition-colors flex items-center gap-1"
+              className="task-focus-button px-2.5 py-1 text-xs font-semibold bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900 border border-blue-200 dark:border-blue-800 rounded-lg transition-colors flex items-center gap-1"
               title="Start Pomodoro Focus on this task"
             >
               <Play className="w-3 h-3" />

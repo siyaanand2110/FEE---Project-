@@ -16,7 +16,7 @@ export default function StudySessionCard({ session, isDarkMode, onToggle, onDele
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2 mb-2">
             <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${session.type === 'Revision' ? 'bg-violet-100 text-violet-700' : 'bg-blue-100 text-blue-700'}`}>{session.type}</span>
-            <span className="text-xs text-slate-500">{session.date}</span>
+            <span className="text-xs text-slate-500">{session.date} · {session.startTime}–{session.endTime}</span>
           </div>
           {editing ? (
             <div className="flex flex-wrap gap-2">
@@ -27,7 +27,8 @@ export default function StudySessionCard({ session, isDarkMode, onToggle, onDele
           ) : (
             <h3 className={`font-semibold ${session.completed ? 'line-through' : ''}`}>{session.topic}</h3>
           )}
-          <p className="mt-1 text-xs text-slate-500">{session.subject} · {session.duration} minutes</p>
+          <p className="mt-1 text-xs text-slate-500">{session.subject} · {session.duration} minutes · {session.priority} priority</p>
+          {session.explanation && <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{session.explanation}</p>}
         </div>
         <label className="flex items-center gap-2 text-xs font-medium">
           <input type="checkbox" checked={session.completed} onChange={() => onToggle(session.id)} /> Completed
