@@ -460,6 +460,15 @@ body,
   padding: 28px clamp(16px, 3.5vw, 48px) 44px;
 }
 
+.study-planner-container {
+  width: 100%;
+  max-width: 1680px;
+}
+
+.study-planner-schedule-column > * {
+  height: 100%;
+}
+
 /* Dashboard */
 .dashboard-welcome {
   overflow: visible;
@@ -1278,4 +1287,19 @@ body,
 .dark .app-layout .border-blue-800\/80,
 .dark .app-layout .border-blue-900 {
   border-color: #38558f !important;
+}
+
+.app-layout .study-planner-notice {
+  border-color: #c8d7ff;
+  background: #eaf0ff;
+  color: #12357f;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.dark .app-layout .study-planner-notice {
+  border-color: #38558f;
+  background: #142449;
+  color: #ffffff;
 }

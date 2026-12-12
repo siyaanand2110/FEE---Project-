@@ -1,4 +1,4 @@
-import { CalendarDays, CheckCircle2, Home, ListTodo, Moon, Sun } from './icons';
+import { BookOpen, CalendarDays, CheckCircle2, Home, ListTodo, Moon, Sun } from './icons';
 
 export default function AppLayout({
   children,
@@ -7,8 +7,10 @@ export default function AppLayout({
   onToggleDarkMode,
   onNavigateHome,
   onNavigateDashboard,
+  onNavigateStudyPlanner,
   onNavigateLanding,
   onNavigateCalendar,
+  onNavigateAnalytics,
 }) {
   return (
     <div className={`app-layout min-h-screen transition-colors ${isDarkMode ? 'dark' : ''}`}>
@@ -52,12 +54,30 @@ export default function AppLayout({
             </button>
             <button
               type="button"
+              onClick={onNavigateStudyPlanner}
+              aria-current={currentPage === 'study-planner' ? 'page' : undefined}
+              className={`site-nav-link inline-flex items-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-semibold transition-colors sm:px-3 ${currentPage === 'study-planner' ? 'is-active' : ''}`}
+            >
+              <BookOpen className="h-4 w-4" />
+              <span>Study Planner</span>
+            </button>
+            <button
+              type="button"
               onClick={onNavigateCalendar}
               aria-current={currentPage === 'calendar' ? 'page' : undefined}
               className={`site-nav-link inline-flex items-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-semibold transition-colors sm:px-3 ${currentPage === 'calendar' ? 'is-active' : ''}`}
             >
               <CalendarDays className="h-4 w-4" />
               <span>Calendar</span>
+            </button>
+            <button
+              type="button"
+              onClick={onNavigateAnalytics}
+              aria-current={currentPage === 'analytics' ? 'page' : undefined}
+              className={`site-nav-link inline-flex items-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-semibold transition-colors sm:px-3 ${currentPage === 'analytics' ? 'is-active' : ''}`}
+            >
+              <span aria-hidden="true">▥</span>
+              <span>Analytics</span>
             </button>
             <span className="site-nav-divider mx-0.5 hidden h-7 border-l sm:block" />
             <button
