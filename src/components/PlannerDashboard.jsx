@@ -353,9 +353,9 @@ export default function PlannerDashboard({
         </div>
 
         {/* Feature 10: Main Section (Task Form + Tasks List) */}
-        <div className="dashboard-workspace grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* Left Column: Task Form (5 cols) */}
-          <div className="lg:col-span-5 space-y-4">
+        <div className="dashboard-workspace grid grid-cols-1 md:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:grid-cols-[minmax(0,48fr)_minmax(0,52fr)] gap-5 lg:gap-6 items-start">
+          {/* Left Column: Task Form */}
+          <div className="min-w-0">
             <TaskForm
               key={editingTask?.id ?? 'new-task'}
               onAddTask={onAddTask}
@@ -366,8 +366,8 @@ export default function PlannerDashboard({
             />
           </div>
 
-          {/* Right Column: Search, Filter, Sort & Task List (7 cols) */}
-          <div className="lg:col-span-7 space-y-4">
+          {/* Right Column: Search, Filter, Sort & Task List */}
+          <div className="min-w-0 space-y-4">
             {/* Search, Filter & Sort Box */}
             <div
               className={`dashboard-toolbar p-4 rounded-xl border transition-colors space-y-3 ${
@@ -462,6 +462,7 @@ export default function PlannerDashboard({
                     onEdit={handleStartEdit}
                     onDelete={onDeleteTask}
                     onStartFocus={onStartFocus}
+                    onUpdateTask={onUpdateTask}
                     isDarkMode={isDarkMode}
                   />
                 ))
