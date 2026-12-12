@@ -141,6 +141,7 @@ export default function App() {
       onToggleDarkMode={toggleDarkMode}
       onNavigateHome={() => setCurrentPage('welcome')}
       onNavigateDashboard={() => setCurrentPage('planner')}
+      onNavigateStudyPlanner={() => setCurrentPage('study-planner')}
       onNavigateLanding={() => setCurrentPage('welcome')}
       onNavigateCalendar={() => setCurrentPage('calendar')}
       onNavigateAnalytics={() => setCurrentPage('analytics')}
@@ -187,6 +188,15 @@ export default function App() {
           onDeleteTask={handleDeleteTask}
           onToggleComplete={handleToggleComplete}
           onStartFocus={(task) => setFocusTask(task)}
+        />
+      )}
+
+      {currentPage === 'study-planner' && (
+        <AIStudyPlanner
+          isDarkMode={isDarkMode}
+          tasks={tasks}
+          onAddTask={handleAddTask}
+          onBack={() => setCurrentPage('planner')}
         />
       )}
 

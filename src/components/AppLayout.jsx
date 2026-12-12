@@ -1,4 +1,4 @@
-import { CalendarDays, CheckCircle2, Home, ListTodo, Moon, Sun } from './icons';
+import { BookOpen, CalendarDays, CheckCircle2, Home, ListTodo, Moon, Sun } from './icons';
 
 export default function AppLayout({
   children,
@@ -7,6 +7,7 @@ export default function AppLayout({
   onToggleDarkMode,
   onNavigateHome,
   onNavigateDashboard,
+  onNavigateStudyPlanner,
   onNavigateLanding,
   onNavigateCalendar,
   onNavigateAnalytics,
@@ -50,6 +51,15 @@ export default function AppLayout({
             >
               <ListTodo className="h-4 w-4" />
               <span>Dashboard</span>
+            </button>
+            <button
+              type="button"
+              onClick={onNavigateStudyPlanner}
+              aria-current={currentPage === 'study-planner' ? 'page' : undefined}
+              className={`site-nav-link inline-flex items-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-semibold transition-colors sm:px-3 ${currentPage === 'study-planner' ? 'is-active' : ''}`}
+            >
+              <BookOpen className="h-4 w-4" />
+              <span>Study Planner</span>
             </button>
             <button
               type="button"

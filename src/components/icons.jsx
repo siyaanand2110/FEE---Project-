@@ -10,6 +10,7 @@ const paths = {
   Moon: 'M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z',
   Folder: 'M3 5h7l2 2h9v12H3Z', AlertTriangle: 'm10.3 4.3-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-2.7l-8-14a2 2 0 0 0-3.4 0ZM12 9v4m0 4h.01',
   ListTodo: 'M9 6h12M9 12h12M9 18h12M3 6h.01M3 12h.01M3 18h.01',
+  BookOpen: 'M12 7v14m0-14C10.5 5.7 8.8 5 6.8 5c-1.3 0-2.6.3-3.8 1v14c1.2-.7 2.5-1 3.8-1 2 0 3.7.7 5.2 2m0-14c1.5-1.3 3.2-2 5.2-2 1.3 0 2.6.3 3.8 1v14c-1.2-.7-2.5-1-3.8-1-2 0-3.7.7-5.2 2',
   ShieldCheck: 'M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Zm-4-11 3 3 5-5',
   LogIn: 'M10 17l5-5-5-5m5 5H3m9-9h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7',
   Clock: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Zm0-16v6l4 2',
@@ -49,6 +50,7 @@ export const Moon = (props) => <Icon name="Moon" {...props} />;
 export const Folder = (props) => <Icon name="Folder" {...props} />;
 export const AlertTriangle = (props) => <Icon name="AlertTriangle" {...props} />;
 export const ListTodo = (props) => <Icon name="ListTodo" {...props} />;
+export const BookOpen = (props) => <Icon name="BookOpen" {...props} />;
 export const ShieldCheck = (props) => <Icon name="ShieldCheck" {...props} />;
 export const LogIn = (props) => <Icon name="LogIn" {...props} />;
 export const Clock = (props) => <Icon name="Clock" {...props} />;
