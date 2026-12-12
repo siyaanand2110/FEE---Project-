@@ -6,6 +6,7 @@ import PlannerDashboard from './components/PlannerDashboard';
 import CalendarPage from './components/CalendarPage';
 import FocusTimerModal from './components/FocusTimerModal';
 import AppLayout from './components/AppLayout';
+import ProductivityAnalytics from './components/ProductivityAnalytics';
 
 /**
  * SmartTo-Do and Daily Planner
@@ -81,6 +82,7 @@ export default function App() {
       dueDate,
       createdAt: new Date().toISOString(),
       completed: false,
+      subtasks: [],
     };
     setTasks([newTask, ...tasks]);
   };
@@ -98,6 +100,7 @@ export default function App() {
               dueDate: updatedTask.dueDate,
               createdAt: task.createdAt || new Date().toISOString(),
               completed: task.completed,
+              subtasks: updatedTask.subtasks ?? task.subtasks ?? [],
             }
           : task
       )
@@ -116,7 +119,13 @@ export default function App() {
   const handleToggleComplete = (taskId) => {
     setTasks(
       tasks.map((task) =>
-        task.id === taskId ? { ...task, completed: !task.completed } : task
+        task.id === taskId
+          ? {
+              ...task,
+              completed: !task.completed,
+              completedAt: !task.completed ? new Date().toISOString() : undefined,
+            }
+          : task
       )
     );
   };
@@ -134,8 +143,10 @@ export default function App() {
       onToggleDarkMode={toggleDarkMode}
       onNavigateHome={() => setCurrentPage('welcome')}
       onNavigateDashboard={() => setCurrentPage('planner')}
+      onNavigateStudyPlanner={() => setCurrentPage('study-planner')}
       onNavigateLanding={() => setCurrentPage('welcome')}
       onNavigateCalendar={() => setCurrentPage('calendar')}
+      onNavigateAnalytics={() => setCurrentPage('analytics')}
     >
       {currentPage === 'welcome' && (
         <WelcomePage
@@ -161,6 +172,14 @@ export default function App() {
         />
       )}
 
+      {currentPage === 'analytics' && (
+        <ProductivityAnalytics
+          tasks={tasks}
+          isDarkMode={isDarkMode}
+          onBack={() => setCurrentPage('planner')}
+        />
+      )}
+
       {currentPage === 'planner' && (
         <PlannerDashboard
           isDarkMode={isDarkMode}
@@ -171,6 +190,15 @@ export default function App() {
           onDeleteTask={handleDeleteTask}
           onToggleComplete={handleToggleComplete}
           onStartFocus={(task) => setFocusTask(task)}
+        />
+      )}
+
+      {currentPage === 'study-planner' && (
+        <AIStudyPlanner
+          isDarkMode={isDarkMode}
+          tasks={tasks}
+          onAddTask={handleAddTask}
+          onBack={() => setCurrentPage('planner')}
         />
       )}
 

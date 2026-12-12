@@ -577,6 +577,7 @@ export default function PlannerDashboard({
                     onEdit={handleStartEdit}
                     onDelete={onDeleteTask}
                     onStartFocus={onStartFocus}
+                    onUpdateTask={onUpdateTask}
                     isDarkMode={isDarkMode}
                   />
                 ))

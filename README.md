@@ -10,7 +10,14 @@ Smart To-Do and Daily Planner is a React-based web application designed to help 
 - Mark tasks as completed
 - View and organize tasks
 - Calendar view for task scheduling
+- Study planner with a rule-based study timetable, progress tracking, and optional task integration
+- Open Library book search for study resources
 - Responsive and user-friendly interface
+
+## Study Planner
+Open **Study Planner** in the top navigation to create a schedule from a subject, exam date, available daily study time, session length, and topic list. Study sessions are saved in LocalStorage under `smart-planner-study-plans`. You can complete, edit, or remove sessions, and add selected sessions to the dashboard as Exam tasks.
+
+The timetable uses a transparent rule-based schedule generator; it does not call an AI model. Book suggestions are fetched from Open Library when a subject is selected.
 
 ## Technologies Used
 - React.js

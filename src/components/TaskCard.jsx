@@ -9,6 +9,9 @@ import {
   Play,
   Folder,
 } from './icons';
+import { useState } from 'react';
+import SubtaskManager from './SubtaskManager';
+import SubtaskProgress from './SubtaskProgress';
 
 /**
  * TaskCard Component
@@ -27,6 +30,7 @@ export default function TaskCard({
   onEdit,
   onDelete,
   onStartFocus,
+  onUpdateTask,
   isDarkMode,
 }) {
   // Check whether the task is overdue

@@ -1,0 +1,11 @@
+/* Optional small enhancements for the AI Study Planner module. */
+.study-planner-focus:focus-visible {
+  outline: 3px solid rgb(59 130 246 / 55%);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .study-planner-transition {
+    transition: none !important;
+  }
+}
