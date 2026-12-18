@@ -1,5 +1,5 @@
 import dotenv from 'dotenv';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import express from 'express';
 import cors from 'cors';
 import { GoogleGenAI } from '@google/genai';
@@ -85,5 +85,11 @@ app.use((error, _req, res, next) => {
 });
 app.use((_req, res) => sendError(res, 404, 'API route not found.'));
 
-const port = Number(process.env.PORT || 3001);
-app.listen(port, () => console.log(`Study planner API listening on ${port}`));
+// Vercel imports the Express app as a serverless function. Keep the local
+// listener for `npm run server` without starting a second server on import.
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+  const port = Number(process.env.PORT || 3001);
+  app.listen(port, () => console.log(`Study planner API listening on ${port}`));
+}
+
+export default app;
